@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#34291f">
+<meta name="description" content="Your private, offline 2027 Year of Becoming planner.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>My 2027 Planner · The Year of Becoming</title>
+<style>
+:root{--ink:#33291f;--brown:#49382a;--cream:#f6f0e7;--paper:#fffdf9;--olive:#788064;--muted:#85796c;--line:#e7ddd0;--plum:#66506e;--shadow:0 8px 26px #34291f12}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(135deg,#34291f,#5b4937);color:#f7eee2;padding:calc(22px + env(safe-area-inset-top)) 20px 24px;border-radius:0 0 26px 26px}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d8c6ae}h1{font-family:Georgia,serif;font-size:29px;line-height:1.12;margin:8px 0}header p{color:#e0d1bd;margin:8px 0 0;font-size:14px}
+.wrap{max-width:760px;margin:auto;padding:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:-2px}.stat,.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:var(--shadow)}.stat b{display:block;font:22px Georgia,serif}.stat span{font-size:11px;color:var(--muted)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffdf9f2;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:var(--muted);font-size:10px;padding:5px 3px;display:grid;gap:2px;justify-items:center;min-width:48px}nav button strong{font-size:19px;font-weight:500}nav button.active{color:var(--brown);font-weight:700}
+h2{font:22px Georgia,serif;margin:6px 0 12px}h3{font-size:15px;margin:0 0 9px}.muted{color:var(--muted);font-size:13px}.section{margin:18px 0}.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:15px;margin:10px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #eee7de}.check:last-child{border:0}.check input{accent-color:var(--olive);width:19px;height:19px;margin-top:2px;flex-shrink:0}.check label{flex:1}.check input:checked+label{text-decoration:line-through;color:#978c7e}
+button,.btn{cursor:pointer}.primary{background:var(--brown);color:white;border:0;border-radius:12px;padding:11px 14px;font-weight:600}.secondary{background:#eee7dc;color:var(--brown);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.full{width:100%}
+input[type=text],textarea,select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;background:#fffefa;color:var(--ink);font:inherit}textarea{min-height:90px;resize:vertical}input[type=range]{width:100%;accent-color:var(--olive)}
+.progress{height:8px;background:#eee7dc;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:var(--olive);border-radius:20px}.pill{font-size:11px;background:#eee8de;color:#655746;padding:4px 8px;border-radius:20px}
+.quote{background:#ede5d8;border-left:3px solid var(--olive);padding:14px;border-radius:0 13px 13px 0;font:italic 17px Georgia,serif}
+.monthgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.monthgrid button{border:1px solid var(--line);background:#fffdf9;border-radius:12px;padding:12px 5px;color:var(--ink)}.monthgrid button.selected{background:var(--brown);color:white}
+.affirm{font:italic 20px Georgia,serif;color:var(--brown);padding:10px 0}.footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+.hidden{display:none!important}.notice{font-size:12px;color:var(--muted);background:#f0eadf;padding:10px;border-radius:10px}
+@media(min-width:650px){header{padding-left:max(24px,calc((100% - 720px)/2));padding-right:max(24px,calc((100% - 720px)/2))}.wrap{padding:22px}}
+</style>
+</head>
+<body>
+<header><div class="kicker">Your personal 2027 planner</div><h1>THE YEAR OF<br>BECOMING</h1><p>Quiet progress. Unshakable faith. Bigger purpose.</p></header>
+<main class="wrap">
+<div class="stats">
+ <div class="stat"><b id="goalCount">0/5</b><span>Goals in motion</span></div>
+ <div class="stat"><b id="habitCount">0/7</b><span>Today's habits</span></div>
+ <div class="stat"><b id="faithCount">0/6</b><span>Declarations</span></div>
+</div>
+<section id="home" class="view">
+ <div class="section"><h2>Welcome back 🤎</h2><div class="quote" id="dailyQuote">“I can do all things through Christ who strengthens me.”<br><small>Philippians 4:13</small></div></div>
+ <div class="card"><div class="row"><h3>Your year, one step at a time</h3><span class="pill">2027</span></div><p class="muted">A gentle reminder: consistency matters more than perfection. Celebrate the small steps.</p><button class="primary full" onclick="show('daily')">Open today's checklist</button></div>
+ <div class="card"><h3>2027 intentions</h3><p>Faith first · Academic success · Peaceful growth · Healthy love · Financial intention</p></div>
+ <div class="notice">Your entries are saved in this browser on this device. They are not synced to other devices or backed up automatically.</div>
+</section>
+<section id="goals" class="view hidden"><h2>My 2027 goals</h2><p class="muted">Move each slider as you make progress.</p><div id="goalList"></div></section>
+<section id="daily" class="view hidden"><h2>Daily reset</h2><p class="muted" id="todayLabel"></p><div class="card"><h3>Daily habits</h3><div id="habitList"></div><button class="secondary full" onclick="resetDaily()">Reset today's checklist</button></div><div class="card"><h3>Today's priorities</h3><div id="taskList"></div></div></section>
+<section id="faith" class="view hidden"><h2>Faith & declarations</h2><p class="muted">Speak truth over your year and mark the declarations you have prayed through.</p><div id="faithList"></div><div class="card"><h3>Today's affirmation</h3><div class="affirm" id="affirmation">I am becoming the woman God created me to be.</div><button class="secondary full" onclick="nextAffirmation()">Show another affirmation</button></div><div class="card"><h3>My Scripture study</h3><input id="scriptureRef" type="text" placeholder="Passage or verse"><textarea id="scriptureNotes" placeholder="What stood out to me? What will I apply?"></textarea><button class="primary full" onclick="saveFields()">Save study notes</button></div></section>
+<section id="months" class="view hidden"><h2>Monthly planner</h2><p class="muted">Choose a month and set an intention for it.</p><div class="monthgrid" id="monthGrid"></div><div class="card"><h3 id="monthTitle">January 2027</h3><label class="muted" for="intention">My intention</label><textarea id="intention" placeholder="What matters most this month?"></textarea><h3 style="margin-top:14px">Three priorities</h3><input id="p1" type="text" placeholder="Priority one"><input id="p2" type="text" placeholder="Priority two" style="margin-top:8px"><input id="p3" type="text" placeholder="Priority three" style="margin-top:8px"><button class="primary full" style="margin-top:10px" onclick="saveMonth()">Save this month</button></div></section>
+<section id="journal" class="view hidden"><h2>My journal</h2><p class="muted">A quiet place to notice, pray and reflect.</p><div class="card"><label class="muted" for="gratitude">Today I'm grateful for</label><textarea id="gratitude" placeholder="Today, I thank God for..."></textarea><label class="muted" for="prayer">My prayer</label><textarea id="prayer" placeholder="Lord, today I bring..."></textarea><label class="muted" for="wins">One thing I'm proud of</label><textarea id="wins" placeholder="I showed up for myself by..."></textarea><button class="primary full" onclick="saveJournal()">Save journal entry</button></div><div class="card"><h3>Saved entries</h3><div id="entries"></div></div></section>
+<section id="settings" class="view hidden"><h2>Settings & your data</h2><div class="card"><h3>Install this planner</h3><p class="muted">In Safari, tap Share → Add to Home Screen → turn on “Open as Web App” → Add.</p><button class="secondary full" id="installBtn" onclick="installApp()">Install app</button></div><div class="card"><h3>Backup your planner</h3><p class="muted">Export a backup file to keep your progress safe.</p><button class="primary full" onclick="exportData()">Export backup</button><label class="secondary full" style="display:block;text-align:center;margin-top:9px">Import backup<input type="file" accept="application/json" id="importFile" hidden onchange="importData(event)"></label></div><div class="card"><h3>Reset planner data</h3><p class="muted">This permanently clears saved progress in this browser. Export a backup first.</p><button class="secondary full" onclick="clearData()">Clear all saved data</button></div><p class="notice">Privacy: data is stored locally in your browser using localStorage. Anyone with access to this browser profile may be able to see it. Avoid storing highly sensitive information.</p></section>
+<div class="footer">2027 · Walk by faith. Live with intention. 🤎</div>
+</main>
+<nav>
+<button class="active" data-view="home" onclick="show('home')"><strong>⌂</strong>Home</button>
+<button data-view="goals" onclick="show('goals')"><strong>◎</strong>Goals</button>
+<button data-view="daily" onclick="show('daily')"><strong>✓</strong>Daily</button>
+<button data-view="faith" onclick="show('faith')"><strong>✧</strong>Faith</button>
+<button data-view="months" onclick="show('months')"><strong>▦</strong>Months</button>
+<button data-view="journal" onclick="show('journal')"><strong>✎</strong>Journal</button>
+<button data-view="settings" onclick="show('settings')"><strong>⚙</strong>More</button>
+</nav>
+<script>
+const KEY='yearOfBecoming2027';
+const defaults={
+ goals:[['Grow spiritually','Prayer, Scripture study and a book-by-book Bible reading rhythm.'],['Complete my A.A.S. coursework','Finish the remaining coursework with steady focus.'],['Build savings','Save intentionally and plan for future experiences.'],['Protect my peace','Choose boundaries, rest and a quieter, more intentional year.'],['Nurture my relationship','Build a healthy future with patience, honesty and faith.']],
+ habits:['Spend time with God','Read or study Scripture','Pray intentionally','Work on school priorities','Practice self-care','Move my body','Reflect and express gratitude'],
+ tasks:['Complete my most important task','Make progress on a long-term goal','Do something that brings me joy','Prepare for tomorrow','Practice gratitude','Protect my peace'],
+ declarations:[['I am walking in God’s purpose.','Proverbs 3:5–6'],['I am capable of finishing what I started.','Philippians 1:6'],['I will not be ruled by fear.','2 Timothy 1:7'],['God’s timing is better than my own.','Ecclesiastes 3:11'],['I choose peace and seek things above.','Colossians 3:2'],['My faith is bigger than my circumstances.','Hebrews 11:1']],
+ affirmations:['I am becoming the woman God created me to be.','I am not behind; my journey has its own timeline.','I am disciplined, focused and consistent.','I give myself permission to grow at my own pace.','My past does not define my future.','I can do hard things with God beside me.','I choose peace over pressure.','I am worthy of the life I am working toward.'],
+ months:['January','February','March','April','May','June','July','August','September','October','November','December']
+};
+let data=load();let selectedMonth='January';let installPrompt=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));updateStats()}
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));if(id==='journal')renderEntries();if(id==='months')loadMonth()}
+function checkedList(container,items,key){let arr=data[key]||[];document.getElementById(container).innerHTML=items.map((item,i)=>`<div class="check"><input type="checkbox" id="${key}${i}" ${arr[i]?'checked':''} onchange="toggle('${key}',${i},this.checked)"><label for="${key}${i}">${item}</label></div>`).join('')}
+function toggle(key,i,v){data[key]=data[key]||[];data[key][i]=v;save()}
+function renderGoals(){document.getElementById('goalList').innerHTML=defaults.goals.map((g,i)=>{let val=(data.goalProgress||[])[i]||0;return `<div class="card"><div class="row"><h3>${g[0]}</h3><b>${val}%</b></div><p class="muted">${g[1]}</p><input aria-label="${g[0]} progress" type="range" min="0" max="100" step="5" value="${val}" oninput="setGoal(${i},this.value)"><div class="progress"><i style="width:${val}%"></i></div></div>`}).join('')}
+function setGoal(i,v){data.goalProgress=data.goalProgress||[];data.goalProgress[i]=+v;save();renderGoals()}
+function renderFaith(){document.getElementById('faithList').innerHTML=defaults.declarations.map((d,i)=>`<div class="check"><input type="checkbox" id="dec${i}" ${(data.declarations||[])[i]?'checked':''} onchange="toggle('declarations',${i},this.checked)"><label for="dec${i}"><b>${d[0]}</b><br><small class="muted">${d[1]}</small></label></div>`).join('')}
+function nextAffirmation(){let i=((data.affIndex||0)+1)%defaults.affirmations.length;data.affIndex=i;document.getElementById('affirmation').textContent=defaults.affirmations[i];save()}
+function updateStats(){let gp=(data.goalProgress||[]).filter(x=>x>0).length;document.getElementById('goalCount').textContent=gp+'/5';document.getElementById('habitCount').textContent=(data.habits||[]).filter(Boolean).length+'/7';document.getElementById('faithCount').textContent=(data.declarations||[]).filter(Boolean).length+'/6'}
+function todayKey(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function ensureDay(){if(data.day!==todayKey()){data.day=todayKey();data.habits=[];data.tasks=[];save()}}
+function resetDaily(){if(confirm('Reset today’s habits and tasks?')){data.habits=[];data.tasks=[];save();renderDaily()}}
+function renderDaily(){ensureDay();checkedList('habitList',defaults.habits,'habits');checkedList('taskList',defaults.tasks,'tasks');document.getElementById('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}
+function renderMonths(){document.getElementById('monthGrid').innerHTML=defaults.months.map(m=>`<button class="${m===selectedMonth?'selected':''}" onclick="selectedMonth='${m}';renderMonths();loadMonth()">${m}</button>`).join('')}
+function loadMonth(){renderMonths();let m=(data.months||{})[selectedMonth]||{};document.getElementById('monthTitle').textContent=selectedMonth+' 2027';['intention','p1','p2','p3'].forEach((id,i)=>document.getElementById(id).value=m[['intention','p1','p2','p3'][i]]||'')}
+function saveMonth(){data.months=data.months||{};data.months[selectedMonth]={intention:intention.value,p1:p1.value,p2:p2.value,p3:p3.value};save();alert(selectedMonth+' saved.')}
+function saveJournal(){let entry={date:new Date().toLocaleString(),gratitude:gratitude.value,prayer:prayer.value,wins:wins.value};if(!entry.gratitude&&!entry.prayer&&!entry.wins){alert('Add a reflection before saving.');return}data.entries=data.entries||[];data.entries.unshift(entry);['gratitude','prayer','wins'].forEach(id=>document.getElementById(id).value='');save();renderEntries();alert('Journal entry saved on this device.')}
+function renderEntries(){let es=data.entries||[];document.getElementById('entries').innerHTML=es.length?es.map(e=>`<div class="card"><b>${escapeHtml(e.date)}</b>${e.gratitude?`<p><b>Grateful:</b> ${escapeHtml(e.gratitude)}</p>`:''}${e.prayer?`<p><b>Prayer:</b> ${escapeHtml(e.prayer)}</p>`:''}${e.wins?`<p><b>My win:</b> ${escapeHtml(e.wins)}</p>`:''}</div>`).join(''):'<p class="muted">Your saved reflections will appear here.</p>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveFields(){data.scriptureRef=scriptureRef.value;data.scriptureNotes=scriptureNotes.value;save();alert('Study notes saved.')}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-2027-planner-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{data=JSON.parse(r.result);save();init();alert('Backup imported.')}catch(err){alert('That backup file could not be read.')}};r.readAsText(f)}
+function clearData(){if(confirm('Delete all planner data stored in this browser? Export a backup first if you want to keep it.')){localStorage.removeItem(KEY);data={};init()}}
+async function installApp(){if(installPrompt){installPrompt.prompt();installPrompt=null}else{alert('On iPhone, use Safari’s Share button, then Add to Home Screen. Enable Open as Web App.')}} 
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
+function init(){renderGoals();renderFaith();renderDaily();renderMonths();loadMonth();renderEntries();document.getElementById('affirmation').textContent=defaults.affirmations[data.affIndex||0];if(data.scriptureRef)scriptureRef.value=data.scriptureRef;if(data.scriptureNotes)scriptureNotes.value=data.scriptureNotes;updateStats()}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+init();
+</script>
+</body></html>
